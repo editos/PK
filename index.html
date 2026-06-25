@@ -1,0 +1,360 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ATCOs Breath Analyser Randomizer | Nagpur</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <!-- Official Header Section -->
+        <!-- <div class="official-header" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #0056b3; padding-bottom: 15px; margin-bottom: 25px;">
+            <div style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 10px;">
+                <img src="Airports_Authority_of_India_logo.png" alt="Left Logo" style="width: 100%; height: auto; display: block;">
+            </div>
+
+            <div style="text-align: center; flex-grow: 1;">
+                <h1 style="font-size: 48px; color: #0056b3; margin: 0; text-transform: uppercase;">Airports Authority of India</h1>
+                <h2 style="font-size: 36px; margin: 5px 0 0 0; color: #2c3e50;">DBAI Airport, Nagpur</h2>
+                <h3 style="font-size: 30px; margin: 5px 0 0 0; font-weight: bold; text-decoration: underline;">ATCOs BA RANDOMIZER REPORT</h3>
+            </div>
+
+           
+        </div> -->
+
+        <div  class="official-header">
+
+    <div class="header-left">
+        <img src="Airports_Authority_of_India_logo.png" alt="AAI Logo">
+
+        <div class="aai-branding">
+            <div class="aai-hindi">
+                भारतीय विमानपत्तन प्राधिकरण
+            </div>
+
+            <div class="aai-english">
+                Airports Authority of India
+            </div>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <div class="airport-name">
+            Dr. Babasaheb Ambedkar <br> International Airport Nagpur | India
+        </div>
+
+        
+    </div>
+
+</div>
+
+        <!-- Sub-Header Navigation Menu Links -->
+        <nav class="nav-bar-inline no-print">
+        <div class="nav-container-inline">
+            <button class="nav-link active" id="navHomeBtn">Home/ BA Randomizer</button>
+            <button class="nav-link" id="navHistoryBtn">History</button>
+            <div class="nav-dropdown">
+                <button class="nav-link dropdown-toggle" id="navAdditionalBtn" onclick="toggleDropdown(event)">Additional ▾</button>
+                <div class="dropdown-content" id="additionalDropdownContent">
+                    <button class="dropdown-item-btn" id="modeMandatoryBtn">Mandatory BA Randomization</button>
+                    <button class="dropdown-item-btn" id="modePsychoactiveBtn">Psychoactive Substance Randomization</button>
+                </div>
+            </div>
+
+           <button id="navAboutBtn" class="nav-link right">About</button>
+        </div>
+    </nav>
+        <!-- <div class="nav-bar-inline">
+            <div class="nav-container-inline">
+                <button id="navHomeBtn" class="nav-link active">Home / Randomizer</button>
+                <button id="navHistoryBtn" class="nav-link">History Database</button>
+            </div>
+        </div> -->
+<div class="report-main-title" id="mainReportTitle">
+            ATCOs BA RANDOMIZER REPORT
+        </div>
+        <!-- PAGE 1: RANDOMIZER WORKSPACE -->
+        <div id="homePage" class="page-view active-view">
+            <div class="container">
+                <!-- Configuration Card -->
+                <div class="card header-section">
+                    <div class="form-row">
+                        <span class="field-label">Date & Time:</span>
+                        <div id="liveClock" class="clock-display"></div>
+                    </div>
+                    <div class="form-row">
+                        <span class="field-label">Type of Shift Duty:</span>
+                        <select id="shiftType" class="shift-select">
+                            <option value="" disabled selected>-- Select Type of Shift Duty --</option>
+                            <option value="Morning Shift">Morning Shift</option>
+                            <option value="Afternoon Shift">Afternoon Shift</option>
+                            <option value="Night Shift">Night Shift</option>
+                            <option value="General Shift">General Shift</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <span class="field-label">Shift In-charge:</span>
+                        <input type="text" id="incharge" placeholder="Enter Name & Designation">
+                    </div>
+                    <div class="form-row">
+                        <span class="field-label">Number of Employees:</span>
+                        <input type="number" id="empCountInput" min="1">
+                    </div>
+                    <div class="form-row">
+                        <span class="field-label">Selection Percentage (%):</span>
+                        <input type="number" id="percent" value="25">
+                    </div>
+                </div>
+
+                <!-- Interactive Name Input Grid -->
+                <div class="card entry-section">
+                    <h3 class="panel-title">NAME OF ATCOs IN SHIFT TO BE RANDOMIZED</h3>
+                    <div id="inputGrid" class="input-grid">
+                        <p class="hint">Enter employee count above to generate slots...</p>
+                    </div>
+                    <button id="executeBtn">RANDOMIZE</button>
+                </div>
+
+                <!-- Report Generation Area -->
+                <div id="displayArea" style="display:none;">
+                    <div class="print-grid-layout">
+                        <div class="print-col-left">
+                            <div class="report-card">
+                                <h3 class="table-header">NAME OF ATCOs FOR RANDOMIZATION</h3>
+                                <table id="poolTable"></table>
+                            </div>
+                        </div>
+                        
+                        <div class="print-col-right">
+                            <div class="report-card highlight">
+                                <h3 class="table-header">ATCOs Selected for BA Test (Main List)</h3>
+                                <table id="resultTable"></table>
+                            </div>
+
+                            <div class="report-card standby-card">
+                                <h3 class="table-header">ATCOs Selected for BA Test (Standby List)</h3>
+                                <table id="standbyTable"></table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signature Block -->
+                                  <div class="print-shift-row">
+
+    <span class="print-shift-label">SHIFT :</span>
+
+    <div class="shift-boxes">
+
+        <div class="shift-box">A <span class="tick-guide">✓</span></div>
+        <div class="shift-box">B <span class="tick-guide">✓</span></div>
+        <div class="shift-box">C <span class="tick-guide">✓</span></div>
+        <div class="shift-box">D <span class="tick-guide">✓</span></div>
+        <div class="shift-box">E <span class="tick-guide">✓</span></div>
+        <div class="shift-box gen">GEN <span class="tick-guide">✓</span></div>
+
+    </div>
+
+</div>
+                    <div id="signatureSection" style="margin-top: 40px; display: flex; justify-content: flex-end;">
+                        <div style="width: 250px; text-align: center;">
+                            <div style="border-top: 2px solid #000; padding-top: 5px;">
+                                <strong style="font-size: 18px;">Signature of Shift In-charge</strong>
+                                <div style="font-size: 14px;">(Official Seal)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Controls -->
+                    <div class="action-row" style="margin-top: 30px;">
+                        <button id="printBtn" onclick="window.print()" style="width: 100%; padding: 20px; background: #28a745; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 22px;">
+                            PRINT RANDOMIZATION REPORT
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: HISTORICAL LOG VAULT -->
+        <div id="historyPage" class="page-view">
+            <div class="container">
+                <div class="card no-print">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <h2 style="font-size: 24px; color: #2c3e50; margin: 0;">Historical Selection Logs</h2>
+                        </div>
+                        
+                        <!-- Control Bar: Calendar + Filter -->
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <label for="historyDateFilter" style="font-weight: bold; font-size: 15px; color: #475569;">Filter:</label>
+                            <input type="date" id="historyDateFilter" style="width: auto; border: 2px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 15px; color: #2c3e50; background: #fff; outline: none;">
+                            <button id="applyFilterBtn" style="background: #1a73e8; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">Filter</button>
+                            <button id="resetFilterBtn" style="background: #64748b; color: white; border: none; padding: 10px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">Clear</button>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="db-table">
+                            <thead>
+                                <tr>
+                                    <th>Sl No.</th>
+                                    <th>Timestamp</th>
+                                    <th>Randomization Type</th>
+                                    <th>Shift Type</th>
+                                    <th>Shift In-Charge</th>
+                                    <th>Total Pool</th>
+                                    <th>Main List</th>
+                                    <th>Standby List</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyLogBody">
+                                <!-- Injected historical records -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- In-Place Historic Viewer Module -->
+                <div id="historicDisplayArea" class="historic-report-viewer" style="display:none; margin-top: 20px;">
+                    <h2 id="histLogTitle" style="text-align: center; margin-bottom: 20px; font-family: sans-serif;"></h2>
+                    <div class="card no-print" style="background: #f0fdf4; border: 1px solid #16a34a; padding: 15px 20px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: bold; color: #16a34a; font-size: 16px;">📋 Currently Displaying Archived Log Report</span>
+                        <button onclick="document.getElementById('historicDisplayArea').style.display='none';" style="background:transparent; border:none; color:#64748b; font-weight:bold; cursor:pointer; font-size:16px;">✕ Close View</button>
+                    </div>
+                    
+                    <div class="card header-section">
+                        <div class="form-row">
+                            <span class="field-label">Date & Time:</span>
+                            <div id="histLogClock" class="clock-display" style="color:#000;"></div>
+                        </div>
+                        <div class="form-row">
+                            <span class="field-label">Type of Shift Duty:</span>
+                            <div id="histLogShift" class="clock-display" style="color:#000; font-weight:600;"></div>
+                        </div>
+                        <div class="form-row">
+                            <span class="field-label">Shift In-charge:</span>
+                            <div id="histLogIncharge" class="clock-display" style="color:#000;"></div>
+                        </div>
+                        <div class="form-row">
+                            <span class="field-label">Number of Employees:</span>
+                            <div id="histLogEmpCount" class="clock-display" style="color:#000;"></div>
+                        </div>
+                        <div class="form-row">
+                            <span class="field-label">Selection Percentage (%):</span>
+                            <div id="histLogPercent" class="clock-display" style="color:#000;"></div>
+                        </div>
+                    </div>
+
+                    <div class="print-grid-layout">
+                        <div class="print-col-left">
+                            <div class="report-card">
+                                <h3 class="table-header">NAME OF ATCOs FOR RANDOMIZATION</h3>
+                                <table id="histPoolTable"></table>
+                            </div>
+                        </div>
+                        
+                        <div class="print-col-right">
+                            <div class="report-card highlight">
+                                <h3 class="table-header">ATCOs Selected for BA Test (Main List)</h3>
+                                <table id="histResultTable"></table>
+                            </div>
+
+                            <div class="report-card standby-card">
+                                <h3 class="table-header">ATCOs Selected for BA Test (Standby List)</h3>
+                                <table id="histStandbyTable"></table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signature Block -->
+              <div class="print-shift-row">
+
+    <span class="print-shift-label">SHIFT :</span>
+
+    <div class="shift-boxes">
+
+        <div class="shift-box">A <span class="tick-guide">✓</span></div>
+        <div class="shift-box">B <span class="tick-guide">✓</span></div>
+        <div class="shift-box">C <span class="tick-guide">✓</span></div>
+        <div class="shift-box">D <span class="tick-guide">✓</span></div>
+        <div class="shift-box">E <span class="tick-guide">✓</span></div>
+        <div class="shift-box gen">GEN <span class="tick-guide">✓</span></div>
+
+    </div>
+
+</div>
+                    <div id="histSignatureSection" style="margin-top: 40px; display: flex; justify-content: flex-end;">
+                        <div style="width: 250px; text-align: center;">
+                            <div style="border-top: 2px solid #000; padding-top: 5px;">
+                                <strong style="font-size: 18px;">Signature of Shift In-charge</strong>
+                                <div style="font-size: 14px;">(Official Seal)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-row" style="margin-top: 30px;">
+                        <button id="printHistBtn" onclick="window.print()" style="width: 100%; padding: 20px; background: #28a745; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 22px;">
+                            PRINT ARCHIVED REPORT
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- <div class="safety-footer">
+    Safety First
+</div> -->
+
+        <script src="script.js"></script>
+    </body>
+    </html>
+
+    <div id="aboutPage" class="page-view">
+    <div class="about-container">
+        
+        <div class="about-header">
+            <h2>ATCOs BA Randomizer</h2>
+            <p class="version-tag">Version 1.0 (Beta Build)</p>
+            <p class="version-tag">Designed and Developed By PRAVEEN KANT, JE(ATM)</p>
+        </div>
+
+        <div class="about-grid">
+            
+            <div class="about-card">
+                <div class="card-icon" style="color: #003366;">🎲</div>
+                <h3>Randomization & Logs</h3>
+    <ul>
+        <li><strong>Daily BA Shift Randomization:</strong> Automates the daily selection of on-duty ATCOs based on defined sampling percentage (i.e 25%).</li>
+        <li><strong>Offline Integrity:</strong> A 100% Secure, standalone desktop application.</li>
+        <li><strong>Accessible History:</strong> Every randomization result is automatically saved securely, timestamped, and instantly searchable for quick review or printing.</li>
+    </ul>
+            </div>
+
+            <div class="about-card">
+                <div class="card-icon" style="color: #e67e22;">📋</div>
+                <h3>Compliance</h3>
+    <ul>
+        <li><strong>Additional:</strong> Can be used for <strong>Mandatory BA </strong> and <strong>Psychoactive Substance Randomization</strong>.</li>
+        <li><strong>Regulatory Compliance:</strong> This software is engineered to fully satisfy the requirements set forth in the DGCA [Insert Document Name/Reference Here]. It provides the necessary digital framework to execute, log, and verify all mandated randomizations in strict adherence to aviation safety protocols.</li>
+    </ul>
+            </div>
+
+            <!-- <div class="about-card">
+                <div class="card-icon" style="color: #28a745;">⏱️</div>
+                <h3>Clean History Console</h3>
+                <ul>
+                    <li><strong>Current Date Default:</strong> Auto-filters to display only today's logs on launch to keep the workspace clutter-free.</li>
+                    <li><strong>5-Row Micro Pagination:</strong> Groups older records into a clean 5-row page layout to eliminate vertical scrolling.</li>
+                    <li><strong>Print Optimization:</strong> Includes quick-view states paired with print-ready templates to isolate and print logs instantly.</li>
+                </ul>
+            </div> -->
+
+        </div>
+
+       
+
+    </div>
+</div>
+<footer class="global-footer">
+    <p>Airports Authority of India • DBAI Airport Nagpur  • Safety First</p>
+</footer>
